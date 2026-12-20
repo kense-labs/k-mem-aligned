@@ -15,5 +15,8 @@ fn main() {
     var p2 = mem_aligned::AlignedPage { cap: 16, .. };
     let oom = mem_aligned::alloc_aligned(p2, 20, 4);
     assert(!oom.ok && oom.rc == 2);
+    assert(mem_aligned::aligned_diagnostic(99) == "aligned page exhausted");
+    let e1 = mem_aligned::alloc_aligned(p, 0, 4);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
