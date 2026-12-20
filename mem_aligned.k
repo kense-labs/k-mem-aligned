@@ -1,7 +1,7 @@
 namespace mem_aligned;
 
 import std;
-import .internal.core;
+import .internal.mem_aligned_core;
 
 struct AlignedPage {
     cap:           i64 = 64,
@@ -31,7 +31,7 @@ fn alloc_aligned(p: AlignedPage&, size: i64, align: i64) -> AlignedBlock {
     if align <= 0 || (align & (align - 1)) != 0 || align > 256 {
         return AlignedBlock { ok: false, rc: 1, .. };
     }
-    let start = core::align_up(p.cursor, align);
+    let start = mem_aligned_core::align_up(p.cursor, align);
     if start > p.cap || size > p.cap - start {
         return AlignedBlock { ok: false, rc: 2, .. };
     }

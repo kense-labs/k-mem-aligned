@@ -1,4 +1,4 @@
-namespace core;
+namespace mem_aligned_core;
 
 import std;
 
