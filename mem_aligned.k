@@ -18,13 +18,13 @@ struct AlignedBlock {
     padding: i64  = 0,
 }
 
-fn aligned_diagnostic(rc: i64) -> const u8[:] {
+inline fn aligned_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid size or non-power-of-two alignment"; }
     return "aligned page exhausted";
 }
 
-fn alloc_aligned(p: AlignedPage&, size: i64, align: i64) -> AlignedBlock {
+inline fn alloc_aligned(p: AlignedPage&, size: i64, align: i64) -> AlignedBlock {
     if p.cap <= 0 || p.cursor < 0 || p.cursor > p.cap || size <= 0 {
         return AlignedBlock { ok: false, rc: 1, .. };
     }
